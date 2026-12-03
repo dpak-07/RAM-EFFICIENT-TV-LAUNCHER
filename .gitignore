@@ -1,0 +1,16 @@
+/references/
+/.tools/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.log
+.idea/
+.env
+/*.mp4
+__pycache__/
+*.pyc

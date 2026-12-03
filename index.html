@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamil Live TV</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#0b0b0b;color:#fff;font-family:sans-serif;display:flex;height:100vh}
+    #side{width:280px;display:flex;flex-direction:column;background:#151515}
+    #q{margin:10px;padding:8px;border:0;border-radius:6px;background:#222;color:#fff}
+    #list{overflow-y:auto;flex:1}
+    .ch{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;border-bottom:1px solid #222}
+    .ch img{width:36px;height:36px;object-fit:contain;background:#000;border-radius:4px}
+    .ch:hover,.ch.on{background:#e50914}
+    #main{flex:1;position:relative;background:#000}
+    video{width:100%;height:100%}
+    #msg{position:absolute;top:12px;left:12px;background:#000a;padding:6px 10px;border-radius:6px;font-size:14px}
+    @media(max-width:700px){body{flex-direction:column}#side{width:100%;height:40%}#main{height:60%}}
+  </style>
+</head>
+<body>
+  <div id="side">
+    <input id="q" placeholder="Search channel...">
+    <div id="list"></div>
+  </div>
+  <div id="main">
+    <video id="v" controls autoplay muted playsinline></video>
+    <div id="msg">Pick a channel</div>
+  </div>
+<script>
+  const PLAYLIST = "https://iptv-org.github.io/iptv/languages/tam.m3u";
+  const list = document.getElementById("list"), v = document.getElementById("v"),
+        msg = document.getElementById("msg"), q = document.getElementById("q");
+  let hls, channels = [];
+
+  function play(ch, el){
+    document.querySelectorAll(".ch").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on");
+    msg.textContent = "Loading " + ch.name + "...";
+    if(hls) hls.destroy();
+    if(Hls.isSupported()){
+      hls = new Hls();
+      hls.loadSource(ch.url); hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ msg.textContent = ch.name; v.play().catch(()=>{}); });
+      hls.on(Hls.Events.ERROR, (_, d)=>{ if(d.fatal) msg.textContent = ch.name + " is offline or blocked, try another"; });
+    } else { v.src = ch.url; msg.textContent = ch.name; }
+  }
+
+  function render(filter=""){
+    list.innerHTML = "";
+    channels.filter(c=>c.name.toLowerCase().includes(filter.toLowerCase())).forEach(c=>{
+      const d = document.createElement("div");
+      d.className = "ch";
+      d.innerHTML = `<img src="${c.logo}" onerror="this.style.visibility='hidden'"><span>${c.name}</span>`;
+      d.onclick = ()=>play(c, d);
+      list.appendChild(d);
+    });
+  }
+
+  fetch(PLAYLIST).then(r=>r.text()).then(t=>{
+    const L = t.split("\n");
+    for(let i=0;i<L.length;i++){
+      if(!L[i].startsWith("#EXTINF")) continue;
+      let url = "";
+      for(let j=i+1;j<L.length;j++){
+        const s = L[j].trim();
+        if(s && !s.startsWith("#")){ url = s; break; }
+      }
+      if(!url.startsWith("https://")) continue; // http streams are blocked on HTTPS pages
+      channels.push({
+        name: L[i].split(",").pop().trim(),
+        logo: (L[i].match(/tvg-logo="([^"]*)"/)||[])[1] || "",
+        url
+      });
+    }
+    render();
+    msg.textContent = channels.length + " channels found";
+  }).catch(()=>{ msg.textContent = "Could not load playlist"; });
+
+  q.oninput = e => render(e.target.value);
+</script>
+</body>
+</html>

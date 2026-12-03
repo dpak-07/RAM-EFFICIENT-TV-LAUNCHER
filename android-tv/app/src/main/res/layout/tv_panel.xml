@@ -1,0 +1,34 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="176dp" android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="6dp" android:paddingEnd="6dp" android:layout_marginBottom="5dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView android:id="@+id/spotlight_action" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="CHANNEL LIBRARY" android:textSize="11sp" android:fontFamily="sans-serif-medium"
+            android:letterSpacing=".16" android:textColor="@color/cyan"/>
+        <TextView android:id="@+id/spotlight_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:text="Live TV" android:textSize="36sp" android:maxLines="1"
+            android:ellipsize="end" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary"/>
+        <TextView android:id="@+id/library_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textColor="@color/lavender" android:textSize="14sp"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/programme_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" android:textColor="@color/text_primary" android:textSize="13sp"
+            android:maxLines="1" android:ellipsize="end" android:layout_marginTop="4dp"/>
+        <ProgressBar android:id="@+id/programme_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="116dp" android:layout_height="5dp" android:visibility="gone"
+            android:progressTint="@color/cyan" android:layout_marginTop="3dp"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <Button android:id="@+id/resume_channel" style="@style/LibraryButton" android:visibility="gone"
+                android:background="@drawable/glass_primary" android:focusableInTouchMode="true"/>
+            <Button android:id="@+id/browse_channels" style="@style/LibraryButton" android:text="Browse channels"
+                android:focusableInTouchMode="true"/>
+            <Button android:id="@+id/add_channels" style="@style/LibraryButton" android:text="Catalog"
+                android:focusableInTouchMode="true"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/spotlight_logo" android:layout_width="0dp" android:layout_weight="1.05"
+        android:layout_height="72dp" android:layout_marginStart="22dp" android:padding="4dp" android:scaleType="fitCenter"
+        android:importantForAccessibility="no"/>
+</LinearLayout>

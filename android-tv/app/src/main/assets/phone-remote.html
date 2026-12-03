@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV remote</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f8f0ff;
+    background: radial-gradient(ellipse at top, #402464, #180e2b 58%, #12091f) }
+  body { max-width: 27rem; margin: auto; padding: 1.35rem }
+  header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: 1.15rem }
+  h1 { margin: 0; font-size: 1.65rem; letter-spacing: -.02em }
+  .panel { background: #2a194a9c; border: 1px solid #af89df72; border-radius: 1.2rem;
+    padding: 1rem; margin-block: .85rem; box-shadow: 0 10px 25px #08041555 }
+  [hidden] { display: none !important }
+  input, select, button { font: inherit; color: inherit; background: #3e2866; border: 1px solid #a17ad280;
+    border-radius: .75rem; min-height: 3rem; padding: .45rem .75rem; box-sizing: border-box; touch-action: manipulation }
+  button { cursor: pointer; transition: transform 125ms ease, background-color 125ms ease; user-select: none }
+  button:active { background: #7952ac; transform: scale(.94) }
+  button:focus-visible { outline: 2px solid #e3c9ff }
+  button:disabled { opacity: .52 }
+  .pin { display: flex; gap: .65rem; margin-top: .85rem }
+  #pin { width: min(10rem, 60%); letter-spacing: .22em }
+  #device { color: #e3cfff; background: #4e3374; padding: .3rem .65rem; border-radius: 1rem; font-size: .8rem }
+  .pad, .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-block: .55rem }
+  .pad button { min-height: 3.65rem }
+  .pad .up, .pad .down { grid-column: 2 }
+  .pad .left { grid-column: 1 }
+  .pad .ok { background: #6b469b; font-weight: 650 }
+  label, p { color: #e4d5f5 }
+  #status { min-height: 1.5rem; margin-block: .65rem; line-height: 1.4 }
+  #status:empty { display: none }
+  @media (prefers-reduced-motion: reduce) { button { transition: none } }
+</style>
+<header><h1>TV remote</h1><span id="device">Connecting…</span></header>
+<form id="pair" class="panel">
+  <label for="pin">Enter the PIN shown on your TV</label>
+  <div class="pin">
+    <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+    <button id="pair-button">Pair</button>
+  </div>
+</form>
+<section id="remote" hidden aria-label="Remote controls">
+  <div class="panel">
+    <div class="pad">
+      <button class="up" data-command="up" aria-label="Up">▲</button>
+      <button class="left" data-command="left" aria-label="Left">◀</button>
+      <button class="ok" data-command="ok">OK</button>
+      <button data-command="right" aria-label="Right">▶</button>
+      <button class="down" data-command="down" aria-label="Down">▼</button>
+    </div>
+    <div class="tools">
+      <button data-command="home">Home</button>
+      <button data-command="back">Back</button>
+      <button data-command="playPause">Play / Pause</button>
+      <button data-command="volumeDown">Vol −</button>
+      <button data-command="mute">Mute</button>
+      <button data-command="volumeUp">Vol +</button>
+      <button data-command="channelDown">Ch −</button>
+      <button data-command="channelUp">Ch +</button>
+    </div>
+  </div>
+</section>
+<p id="status" role="status"></p>
+<script>
+  const form = document.querySelector('#pair');
+  const remote = document.querySelector('#remote');
+  const status = document.querySelector('#status');
+  const device = document.querySelector('#device');
+  const pairButton = document.querySelector('#pair-button');
+  const queue = [];
+  let sending = false;
+  let token = null;
+  try { token = localStorage.getItem('tvRemoteSession') || sessionStorage.getItem('tvToken'); } catch {}
+
+  function setToken(value) {
+    token = value;
+    try {
+      if (token) localStorage.setItem('tvRemoteSession', token);
+      else localStorage.removeItem('tvRemoteSession');
+      sessionStorage.removeItem('tvToken');
+    } catch {}
+    form.hidden = Boolean(token);
+    remote.hidden = !token;
+    device.textContent = token ? 'Paired' : 'Pair TV';
+  }
+
+  async function request(path, headers) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5200);
+    try {
+      const response = await fetch(path, {method: 'POST', headers, signal: controller.signal, cache: 'no-store'});
+      return {ok: response.ok, code: response.status, text: await response.text()};
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function showFailure(result) {
+    status.textContent = result.text;
+    if (result.code === 401 || result.code === 403) { queue.length = 0; setToken(null); }
+  }
+
+  async function checkSession() {
+    if (!token) return;
+    try {
+      const result = await request('/status', {'X-Remote-Token': token});
+      if (result.ok) { device.textContent = 'Connected'; status.textContent = ''; }
+      else showFailure(result);
+    } catch {
+      device.textContent = 'TV unreachable';
+      status.textContent = 'Check Wi-Fi and open Phone remote on the TV.';
+    }
+  }
+
+  setToken(token);
+  checkSession();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSession(); });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    pairButton.disabled = true;
+    status.textContent = 'Pairing…';
+    try {
+      const result = await request('/pair', {'X-Pair-Pin': document.querySelector('#pin').value});
+      if (result.ok) { setToken(result.text); device.textContent = 'Connected'; status.textContent = ''; }
+      else status.textContent = result.text;
+    } catch { status.textContent = 'Could not reach the TV. Check Wi-Fi and try again.'; }
+    finally { pairButton.disabled = false; }
+  });
+
+  async function sendCommands() {
+    if (sending) return;
+    sending = true;
+    try {
+      while (token && queue.length) {
+        const command = queue.shift();
+        const result = await request('/command', {'X-Remote-Token': token, 'X-Remote-Command': command});
+        if (result.ok) { status.textContent = ''; device.textContent = 'Connected'; }
+        else showFailure(result);
+        if (queue.length) await new Promise(resolve => setTimeout(resolve, 80));
+      }
+    } catch {
+      queue.length = 0;
+      status.textContent = 'Connection lost. Check Wi-Fi and try again.';
+      device.textContent = 'TV unreachable';
+    } finally {
+      sending = false;
+    }
+  }
+
+  remote.addEventListener('click', event => {
+    const command = event.target.closest('button')?.dataset.command;
+    if (!token || !command || queue.length >= 8) return;
+    queue.push(command);
+    sendCommands();
+  });
+</script>
+</html>

@@ -1,0 +1,51 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/purple_backdrop">
+    <TextureView android:id="@+id/wallpaper_video" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone" android:focusable="false" android:clickable="false" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/wallpaper" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:visibility="gone" android:importantForAccessibility="no" />
+    <View android:id="@+id/wallpaper_scrim" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/wallpaper_scrim" android:visibility="gone" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/dashboard" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:clipChildren="false" android:clipToPadding="false">
+        <LinearLayout android:id="@+id/navigation" android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginStart="23dp" android:layout_marginEnd="23dp" android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp" android:paddingStart="9dp" android:paddingEnd="8dp"
+            android:gravity="center_vertical" android:background="@android:color/transparent"
+            android:clipChildren="false" android:clipToPadding="false">
+            <Button android:id="@+id/tab_tv" style="@style/TopButton" android:text="Live TV" />
+            <Button android:id="@+id/tab_apps" style="@style/TopButton" android:text="Apps" />
+            <Button android:id="@+id/tab_inputs" style="@style/TopButton" android:text="Inputs" />
+            <Button android:id="@+id/tab_settings" style="@style/TopButton" android:text="Settings" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <Button android:id="@+id/quick_search" style="@style/TopButton" android:contentDescription="Search" />
+            <Button android:id="@+id/quick_remote" style="@style/TopButton" android:contentDescription="Phone remote" />
+            <Button android:id="@+id/quick_bluetooth" style="@style/TopButton" android:contentDescription="Bluetooth" />
+            <Button android:id="@+id/status" style="@style/TopButton" android:textColor="@color/lavender"
+                android:layout_marginEnd="0dp" />
+        </LinearLayout>
+        <View android:id="@+id/active_indicator" android:layout_width="24dp" android:layout_height="2dp"
+            android:layout_gravity="bottom|start" android:layout_marginBottom="11dp"
+            android:importantForAccessibility="no" android:background="@color/violet"/>
+        </FrameLayout>
+        <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:clipToPadding="false" android:paddingStart="23dp"
+            android:paddingEnd="23dp" android:paddingBottom="20dp" android:scrollbars="none">
+            <LinearLayout android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:clipChildren="false" android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/idle_screen" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone" android:clickable="true">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end"
+            android:layout_margin="24dp" android:background="#B3080A10" android:paddingHorizontal="13dp"
+            android:paddingVertical="7dp" android:letterSpacing=".12" android:text="DEEPAK INOVATIONS"
+            android:textColor="#FFFFFF" android:textSize="14sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end"
+            android:layout_margin="24dp" android:background="#B3080A10" android:paddingHorizontal="13dp"
+            android:paddingVertical="7dp" android:text="Press any button to go back"
+            android:textColor="#FFFFFF" android:textSize="14sp"/>
+    </FrameLayout>
+</FrameLayout>

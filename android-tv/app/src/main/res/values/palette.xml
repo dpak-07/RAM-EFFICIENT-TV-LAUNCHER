@@ -1,0 +1,12 @@
+<resources>
+    <color name="night">#080A10</color>
+    <color name="surface">#10131C</color>
+    <color name="plum_card">#191D29</color>
+    <color name="text_primary">#F5F7FF</color>
+    <color name="lavender">#BAC2D3</color>
+    <color name="violet">#A59AFF</color>
+    <color name="cyan">#73D5FF</color>
+    <color name="plum_focused">#343455</color>
+    <color name="plum_pressed">#3F4569</color>
+    <color name="device_offline">#FFB8AC</color>
+</resources>

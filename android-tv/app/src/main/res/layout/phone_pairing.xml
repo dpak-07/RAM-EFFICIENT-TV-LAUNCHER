@@ -1,0 +1,21 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+    android:padding="24dp" android:orientation="horizontal" android:background="@drawable/cinema_hero">
+    <ImageView android:id="@+id/pair_qr" android:layout_width="174dp" android:layout_height="174dp"
+        android:scaleType="fitCenter" android:contentDescription="QR code for the phone remote"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="22dp" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Phone remote"
+            android:textColor="@color/text_primary" android:textSize="27sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/pair_network" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/cyan" android:layout_marginTop="4dp" android:textSize="13sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Connect your phone to the same network. Scan the QR code or open the address below, then enter the PIN."
+            android:textColor="@color/lavender" android:textSize="14sp" android:layout_marginTop="10dp"/>
+        <TextView android:id="@+id/pair_address" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="@color/text_primary" android:textSize="14sp"/>
+        <TextView android:id="@+id/pair_pin" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:textColor="@color/text_primary" android:textSize="29sp"
+            android:fontFamily="monospace" android:letterSpacing=".18"/>
+    </LinearLayout>
+</LinearLayout>

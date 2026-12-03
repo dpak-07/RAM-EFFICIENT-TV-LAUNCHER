@@ -1,0 +1,44 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="@drawable/purple_backdrop" android:orientation="horizontal"
+    android:paddingStart="18dp" android:paddingTop="16dp" android:paddingEnd="18dp" android:paddingBottom="14dp">
+    <LinearLayout android:layout_width="149dp" android:layout_height="match_parent" android:layout_marginEnd="15dp"
+        android:orientation="vertical" android:background="@drawable/home_chrome" android:padding="10dp">
+        <ImageView android:layout_width="27dp" android:layout_height="27dp" android:layout_marginStart="8dp"
+            android:layout_marginTop="7dp" android:layout_marginBottom="10dp" android:src="@drawable/live_icon"
+            android:importantForAccessibility="no" />
+        <Button android:id="@+id/all" style="@style/RailButton" android:text="All channels" />
+        <Button android:id="@+id/tamil" style="@style/RailButton" android:text="Tamil" />
+        <Button android:id="@+id/favorites" style="@style/RailButton" android:text="Favorites" />
+        <Button android:id="@+id/recent" style="@style/RailButton" android:text="Recent" />
+        <Button android:id="@+id/language" style="@style/RailButton" android:text="Languages" />
+        <Button android:id="@+id/category" style="@style/RailButton" android:text="Categories" />
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <Button android:id="@+id/guide" style="@style/RailButton" android:text="TV guide" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="78dp" android:gravity="center_vertical"
+            android:background="@drawable/home_glass" android:paddingStart="17dp" android:paddingEnd="8dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TV library"
+                    android:textColor="#FFFFFF" android:textSize="31sp" android:fontFamily="sans-serif-light" />
+                <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:textColor="@color/lavender" android:textSize="13sp"
+                    android:maxLines="1" android:ellipsize="end" />
+            </LinearLayout>
+            <Button android:id="@+id/search" style="@style/LibraryButton" android:text="Search" android:focusableInTouchMode="true" />
+            <Button android:id="@+id/add" style="@style/LibraryButton" android:text="Catalog" android:focusableInTouchMode="true" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="10dp"
+            android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/channels" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:clipChildren="false" android:clipToPadding="false"
+                android:paddingBottom="12dp" android:paddingTop="3dp" android:descendantFocusability="afterDescendants"
+                android:focusable="false" />
+            <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:textSize="17sp" android:textColor="@color/lavender"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
